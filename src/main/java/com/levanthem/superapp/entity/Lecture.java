@@ -1,6 +1,6 @@
 package com.levanthem.superapp.entity;
 
-
+// test github update
 import jakarta.persistence.*;
 
 @Entity
