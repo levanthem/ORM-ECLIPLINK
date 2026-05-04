@@ -1,26 +1,59 @@
-package com.giaolang.superapp;
+package com.levanthem.superapp;
 
-import com.giaolang.superapp.entity.Student;
+import com.levanthem.superapp.entity.Lecture;
+import com.levanthem.superapp.entity.Student;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
+import java.sql.SQLOutput;
 import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
 
-    private static EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.giaolang.superapp-PU");
+    private static EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.levanthem.superapp-PU");
 
     public static void main(String[] args) {
-        insertStudents(); //tạo bảng, chèn data qua OOP, CODE FIRST
-        getAllStudents();  //select * from style OOP, CODE FIRST
+        insertLecture();
+        getAllLectures();
+        //insertStudents(); //tạo bảng, chèn data qua OOP, CODE FIRST
+        //getAllStudents();  //select * from style OOP, CODE FIRST
+    }
+
+
+    public static void insertLecture(){
+        Lecture an = new Lecture("AN NGUYỄN", 1990, 20_000_000);
+        Lecture binh = new Lecture("BÌNH LÊ", 1991, 21_000_000);
+        EntityManager em = emf.createEntityManager();
+        // hoac tat ca hoac ko gì ca.
+        em.getTransaction().begin();
+        em.persist(an);
+        em.persist(binh);
+        em.getTransaction().commit();
+        em.close();
+    }
+
+    public static void getAllLectures() {
+        EntityManager em = emf.createEntityManager();
+        List<Lecture> result = em.createQuery("FROM Lecture", Lecture.class).getResultList();
+
+        System.out.println("The list of students " + result.size() + " Lectures");
+
+        for (Lecture x : result) {
+            System.out.println(x); //gọi thầm tên em toString() của Lecture
+        }
+        //dùng biểu thức Lambda để in cx đc
+
+        em.close();
+        emf.close();
     }
 
     //SPRING DATA, SPRING JPA
 
     //INSERT/TẠO MỚI SV...
+
     public static void insertStudents() {
 //        EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.giaolang.superapp-PU"); //gửi thông số cấu hình Server, nhà thầu JPA: Hibernate, nhà thầu JDBC cho JPA class lo để tạo kết nối tới CSDL cụ thể SQL Server
         EntityManager em = emf.createEntityManager();

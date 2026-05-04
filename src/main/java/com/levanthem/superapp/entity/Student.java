@@ -1,4 +1,4 @@
-package com.giaolang.superapp.entity;
+package com.levanthem.superapp.entity;
 
 import jakarta.persistence.*;
 //import org.hibernate.annotations.Nationalized;
