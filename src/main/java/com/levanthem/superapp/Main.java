@@ -5,6 +5,8 @@ import com.levanthem.superapp.entity.Student;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import jakarta.persistence.criteria.From;
+import jakarta.persistence.criteria.Selection;
 
 import java.sql.SQLOutput;
 import java.util.List;
@@ -16,11 +18,51 @@ public class Main {
     private static EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.levanthem.superapp-PU");
 
     public static void main(String[] args) {
-        insertLecture();
-        getAllLectures();
-        //insertStudents(); //tạo bảng, chèn data qua OOP, CODE FIRST
+//        insertLecture();
+//        searchLecture();
+//        getAllLectures();
+//        insertStudents(); //tạo bảng, chèn data qua OOP, CODE FIRST
         //getAllStudents();  //select * from style OOP, CODE FIRST
+//        removeById();
+        updateById();
+        findById();
     }
+
+    public static void updateById() {
+        EntityManager em = emf.createEntityManager();
+        em.getTransaction().begin();
+        Lecture x = em.find(Lecture.class,5);  // gia tri pk muon tim
+        Student y = em.find(Student.class, "SE3");
+//        em.remove(x);
+//        em.remove(y);
+        x.setSalary(25_000_000);
+        y.setGpa(9.2);
+        em.getTransaction().commit();
+        System.out.println("Update successully");
+//        System.out.println("Student info: " + y);
+
+    }
+    public static void removeById() {
+        EntityManager em = emf.createEntityManager();
+        em.getTransaction().begin();
+        Lecture x = em.find(Lecture.class,1);  // gia tri pk muon tim
+        Student y = em.find(Student.class, "SE2");
+        em.remove(x);
+        em.remove(y);
+        em.getTransaction().commit();
+        System.out.println("Delete successully");
+//        System.out.println("Student info: " + y);
+
+    }
+    public static void findById() {
+        EntityManager em = emf.createEntityManager();
+
+        Lecture x = em.find(Lecture.class,5);  // gia tri pk muon tim
+        Student y = em.find(Student.class, "SE3");
+        System.out.println("Lecture info: " + x);
+        System.out.println("Student info: " + y);
+        emf.close();
+        }
 
 
     public static void insertLecture(){
@@ -34,10 +76,21 @@ public class Main {
         em.getTransaction().commit();
         em.close();
     }
-
+    // jpql : java persistan query language
+    //From Lecture
+            // Select lec from Lecture lec   Tu db lay 1 dong new len bo nho RAM xong select object trene RAM do )
+    public static void searchLecture(){
+        EntityManager em = emf.createEntityManager();
+        List<Lecture> result = em.createQuery("SELECT x FROM Lecture x WHERE x.salary = :pSalary", Lecture.class).setParameter("pSalary", 21000000).getResultList();
+        System.out.println("Search Result is");
+        for (Lecture x : result) {
+            System.out.println(x); //gọi thầm tên em toString() của Lecture
+        }
+    }
     public static void getAllLectures() {
         EntityManager em = emf.createEntityManager();
-        List<Lecture> result = em.createQuery("FROM Lecture", Lecture.class).getResultList();
+//        List<Lecture> result = em.createQuery("FROM Lecture", Lecture.class).getResultList();
+        List<Lecture> result = em.createQuery("SELECT x FROM Lecture x WHERE x.salary = 20000000", Lecture.class).getResultList();
 
         System.out.println("The list of students " + result.size() + " Lectures");
 
@@ -45,9 +98,18 @@ public class Main {
             System.out.println(x); //gọi thầm tên em toString() của Lecture
         }
         //dùng biểu thức Lambda để in cx đc
+        System.out.println("The list of lecture printed by lambda expression");
+        result.forEach(x->
+        {
+            System.out.println(x);
+//            System.out.println("the list of number from 1 to 100");
+//            for (int i = 1; i <= 100; i++){
+//                System.out.print(i + " ");
+//            }
 
+        });
         em.close();
-        emf.close();
+//        emf.close();
     }
 
     //SPRING DATA, SPRING JPA
@@ -81,7 +143,7 @@ public class Main {
     //SELECT * ĐỂ LẤY HẾT DATA...
     public static void getAllStudents() {
 
-        EntityManager em = emf.createEntityManager();
+        EntityManager em = Main.emf.createEntityManager();
         List<Student> result = em.createQuery("FROM Student", Student.class).getResultList();  //HẬU TRƯỜNG LÀ SELECT * FROM STUDENT SQL TRUYỀN THỐNG - SẼ IN XEM NẾU KHAI BÁO CẤU HÌNH TRONG FILE .XML
 
         //QUERY NÀY CÚ PHÁP GẦN GIỐNG SQL, NHƯNG THEO STYLE OOP, CÓ OBJECT VÀ DẤU CHẤM, GỌI LÀ JPQL, HQL

@@ -52,6 +52,18 @@
             <version>4.0.6</version>
         </dependency>
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>25</source>
+                    <target>25</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
     <!-- THI PE, BẮT BUỘC PHẢI BÁO GIÁM THỊ ĐỂ ĐC VÀO WIFI TRƯỜNG ĐỂ
      DOWNLOAD CÁC DEPENDENCY! BẮT BUỘC!!! -->
