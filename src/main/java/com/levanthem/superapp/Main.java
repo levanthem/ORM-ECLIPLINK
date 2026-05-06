@@ -15,17 +15,17 @@ import java.util.List;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
 
-    private static EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.levanthem.superapp-PU");
+    private static EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.levanthem.superapp.eclipseLink-PU");
 
     public static void main(String[] args) {
 //        insertLecture();
 //        searchLecture();
-//        getAllLectures();
+        getAllLectures();
 //        insertStudents(); //tạo bảng, chèn data qua OOP, CODE FIRST
-        //getAllStudents();  //select * from style OOP, CODE FIRST
+        getAllStudents();  //select * from style OOP, CODE FIRST
 //        removeById();
-        updateById();
-        findById();
+//        updateById();
+//        findById();
     }
 
     public static void updateById() {
@@ -90,7 +90,7 @@ public class Main {
     public static void getAllLectures() {
         EntityManager em = emf.createEntityManager();
 //        List<Lecture> result = em.createQuery("FROM Lecture", Lecture.class).getResultList();
-        List<Lecture> result = em.createQuery("SELECT x FROM Lecture x WHERE x.salary = 20000000", Lecture.class).getResultList();
+        List<Lecture> result = em.createQuery("SELECT x FROM Lecture x ", Lecture.class).getResultList();
 
         System.out.println("The list of students " + result.size() + " Lectures");
 
@@ -144,7 +144,8 @@ public class Main {
     public static void getAllStudents() {
 
         EntityManager em = Main.emf.createEntityManager();
-        List<Student> result = em.createQuery("FROM Student", Student.class).getResultList();  //HẬU TRƯỜNG LÀ SELECT * FROM STUDENT SQL TRUYỀN THỐNG - SẼ IN XEM NẾU KHAI BÁO CẤU HÌNH TRONG FILE .XML
+//        List<Student> result = em.createQuery("FROM Student", Student.class).getResultList();  //HẬU TRƯỜNG LÀ SELECT * FROM STUDENT SQL TRUYỀN THỐNG - SẼ IN XEM NẾU KHAI BÁO CẤU HÌNH TRONG FILE .XML
+        List<Student> result = em.createQuery("SELECT x FROM Student x", Student.class).getResultList();  //HẬU TRƯỜNG LÀ SELECT * FROM STUDENT SQL TRUYỀN THỐNG - SẼ IN XEM NẾU KHAI BÁO CẤU HÌNH TRONG FILE .XML
 
         //QUERY NÀY CÚ PHÁP GẦN GIỐNG SQL, NHƯNG THEO STYLE OOP, CÓ OBJECT VÀ DẤU CHẤM, GỌI LÀ JPQL, HQL
 
